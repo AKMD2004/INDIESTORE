@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171a21">
+    <meta name="description" content="IndieStore'da bağımsız oyunları keşfet, geliştiricileri destekle ve orijinal oyun anahtarlarını güvenle incele.">
+    <title>IndieStore — Bağımsız Oyunların Adresi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#" aria-label="IndieStore ana sayfa">
+                <span class="brand-mark" aria-hidden="true">I</span>
+                <span class="brand-copy">
+                    <span class="brand-name">INDIE<span>STORE</span></span>
+                    <span class="brand-tagline">Bağımsız oyunların adresi</span>
+                </span>
+            </a>
+
+            <nav class="main-nav" aria-label="Ana menü">
+                <a class="nav-link nav-link-active" href="#kesfet">Mağaza</a>
+                <a class="nav-link nav-link-indie" href="#bagimsiz">Bağımsız oyunlar</a>
+                <a class="nav-link" href="#hakkimizda">Hakkımızda</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="account-trigger" type="button" data-open-account aria-haspopup="dialog" aria-controls="account-backdrop">
+                    <span class="account-trigger-label">Giriş Yap / Kayıt Ol</span>
+                </button>
+                <button class="cart-trigger" type="button" data-open-cart aria-label="Sepeti aç" aria-haspopup="dialog" aria-controls="cart-panel">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.1 11.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 8H6M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+                    <span>Sepet</span>
+                    <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero page-width" id="kesfet">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="eyebrow-dot"></span> Oyun dünyasının bağımsız yanı</span>
+                <h1>Yeni favorin,<br><span>burada bulunabilir.</span></h1>
+                <p>Bağımsız stüdyoların oyunlarını incele ve senin için uygun birini seç.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#bagimsiz">Oyunları keşfet <span aria-hidden="true">→</span></a>
+                    <span class="hero-note">Orijinal oyun anahtarları.</span>
+                </div>
+                <div class="hero-stats" aria-label="Mağaza özellikleri">
+                    <div><strong>Bağımsız</strong><span>stüdyolar</span></div>
+                    <div><strong>Orijinal</strong><span>oyun anahtarları</span></div>
+                    <div><strong>Yeni</strong><span>keşifler</span></div>
+                </div>
+            </div>
+            <div class="hero-art">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85" alt="Oyun oynarken ekrana odaklanan bir oyuncu" decoding="async" fetchpriority="high">
+                <div class="hero-image-shade"></div>
+                <div class="hero-feature">
+                    <span class="feature-label">Editörün seçimi</span>
+                    <span class="feature-title">Bir sonraki maceran burada.</span>
+                    <span class="feature-subtitle">Bağımsız oyunları öne çıkarıyoruz.</span>
+                </div>
+                <span class="hero-float" aria-hidden="true">OYNA <span>FARK YARAT</span></span>
+            </div>
+        </section>
+
+        <section class="discover page-width" aria-label="Mağazada ara">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">KENDİ TARZINI BUL</span>
+                    <h2>Oyun dünyasını keşfet</h2>
+                </div>
+                <label class="search-box">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+                    <span class="visually-hidden">Oyun ara</span>
+                    <input id="game-search" type="search" placeholder="Oyun ara..." autocomplete="off">
+                    <kbd>/</kbd>
+                </label>
+            </div>
+            <div class="filter-row" role="group" aria-label="Oyun türüne göre filtrele">
+                <button class="filter-chip is-selected" type="button" data-filter="all" aria-pressed="true">Tüm oyunlar</button>
+                <button class="filter-chip" type="button" data-filter="adventure" aria-pressed="false">Macera</button>
+                <button class="filter-chip" type="button" data-filter="action" aria-pressed="false">Aksiyon</button>
+                <button class="filter-chip" type="button" data-filter="strategy" aria-pressed="false">Strateji</button>
+                <span class="filter-caption">Her türden yeni bir dünya.</span>
+            </div>
+            <p class="catalog-status" id="catalog-status" role="status" hidden></p>
+        </section>
+
+        <section class="indie-section page-width" id="bagimsiz">
+            <div class="section-heading section-heading-indie">
+                <div>
+                    <span class="section-kicker section-kicker-gold">BAĞIMSIZ OYUNLAR</span>
+                    <h2>Bağımsızların dünyası</h2>
+                    <p class="section-description">Küçük ekiplerin hazırladığı farklı oyunları incele.</p>
+                </div>
+                <a class="text-link" href="#populer">Tüm oyunlara göz at <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="indie-grid" id="indie-games" aria-live="polite" aria-busy="true"></div>
+        </section>
+
+        <section class="popular-section page-width" id="populer">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">SEÇİLEN OYUNLAR</span>
+                    <h2>Öne çıkan oyunlar</h2>
+                </div>
+                <span class="curated-label"><span aria-hidden="true">●</span> Senin için seçtik</span>
+            </div>
+            <div class="popular-grid" aria-live="polite" aria-busy="true"></div>
+            <div class="empty-search" id="empty-search" role="status" hidden>
+                <p>Aramana uygun bir oyun bulamadık. Başka bir kelime ya da tür deneyebilirsin.</p>
+                <button class="text-button" type="button" data-reset-catalog>Filtreleri temizle</button>
+            </div>
+        </section>
+
+        <section class="promise-section" id="hakkimizda">
+            <div class="promise-inner page-width">
+                <div class="promise-intro">
+                    <span class="section-kicker section-kicker-gold">BİZİ FARKLI KILAN</span>
+                    <h2>Oyunların arkasındaki<br>insanlara inanıyoruz.</h2>
+                    <p>IndieStore, bağımsız geliştiricilerle oyuncuları bir araya getirmeyi amaçlar.</p>
+                </div>
+                <div class="promise-item"><span class="promise-icon" aria-hidden="true">1</span><div><h3>Bağımsız projeler</h3><p>Küçük stüdyoların hazırladığı özgün oyunlara yer veriyoruz.</p></div></div>
+                <div class="promise-item"><span class="promise-icon promise-icon-blue" aria-hidden="true">2</span><div><h3>Orijinal oyun anahtarları</h3><p>Mağaza deneyimi, orijinal ve yasal oyun anahtarları odağında tasarlandı.</p></div></div>
+                <div class="promise-item"><span class="promise-icon promise-icon-blue" aria-hidden="true">3</span><div><h3>Oyuncu odaklı kullanım</h3><p>Oyunları ara, incele ve sepete ekle.</p></div></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="#">INDIE<span>STORE</span></a>
+        <p>İyi oyunlar, iyi fikirlerle başlar. © 2026 IndieStore</p>
+        <a href="#kesfet">Başa dön ↑</a>
+    </footer>
+
+    <div class="cart-backdrop" id="cart-backdrop" aria-hidden="true" hidden>
+        <aside class="cart-panel" id="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+            <div class="cart-header">
+                <div><span class="section-kicker">ALIŞVERİŞ</span><h2 id="cart-title">Sepetin</h2></div>
+                <button class="close-cart" type="button" data-close-cart aria-label="Sepeti kapat">×</button>
+            </div>
+            <div class="cart-items" id="cart-items" aria-live="polite"></div>
+            <div class="cart-bottom">
+                <div class="cart-total"><span>Toplam</span><strong id="cart-total">₺ 0,00</strong></div>
+                <button class="button button-primary checkout-button" type="button" id="checkout-button">Satın almaya devam et <span aria-hidden="true">→</span></button>
+                <p class="checkout-note">Ödeme adımı bu demo mağazada etkin değildir.</p>
+            </div>
+        </aside>
+    </div>
+
+    <div class="modal-backdrop account-backdrop" id="account-backdrop" aria-hidden="true" hidden>
+        <section class="account-dialog" id="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title" tabindex="-1">
+            <div class="modal-header">
+                <div><span class="section-kicker">INDIESTORE HESABI</span><h2 id="account-title">Giriş Yap</h2></div>
+                <button class="modal-close" type="button" data-close-account aria-label="Hesap penceresini kapat">×</button>
+            </div>
+            <div class="account-auth" id="account-auth">
+                <p class="modal-description">Bu giriş ve kayıt arayüzü demosudur. Gerçek doğrulama yapılmaz ve şifre saklanmaz.</p>
+                <div class="auth-tabs" role="tablist" aria-label="Hesap işlemi">
+                    <button class="auth-tab is-selected" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel" data-auth-tab="login">Giriş Yap</button>
+                    <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel" data-auth-tab="register" tabindex="-1">Kayıt Ol</button>
+                </div>
+                <p class="form-error" id="account-error" role="alert" hidden></p>
+                <section class="auth-panel" id="login-panel" role="tabpanel" aria-labelledby="login-tab">
+                    <form class="account-form" id="login-form">
+                        <label for="login-email">E-posta</label>
+                        <input id="login-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="ornek@eposta.com">
+                        <label for="login-password">Şifre</label>
+                        <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="En az 8 karakter">
+                        <button class="button button-primary" type="submit">Demo oturumu aç <span aria-hidden="true">→</span></button>
+                    </form>
+                </section>
+                <section class="auth-panel" id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden>
+                    <form class="account-form" id="register-form">
+                        <label for="register-username">Kullanıcı adı</label>
+                        <input id="register-username" name="username" type="text" autocomplete="username" required minlength="2" maxlength="40" placeholder="Kullanıcı adın">
+                        <label for="register-email">E-posta</label>
+                        <input id="register-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="ornek@eposta.com">
+                        <label for="register-password">Şifre</label>
+                        <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="En az 8 karakter">
+                        <label for="register-role">Hesap türü</label>
+                        <select id="register-role" name="role" required>
+                            <option value="Oyuncu">Oyuncu</option>
+                            <option value="Geliştirici">Geliştirici</option>
+                            <option value="Yönetici">Yönetici</option>
+                        </select>
+                        <button class="button button-primary" type="submit">Demo hesabı oluştur <span aria-hidden="true">→</span></button>
+                    </form>
+                </section>
+            </div>
+            <div class="account-signed-in" id="account-signed-in" hidden>
+                <p class="account-name"></p>
+                <span class="account-role"></span>
+                <button class="button button-secondary" type="button" data-sign-out>Çıkış Yap</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal-backdrop details-backdrop" id="details-backdrop" aria-hidden="true" hidden>
+        <section class="details-dialog" id="details-dialog" role="dialog" aria-modal="true" aria-labelledby="details-title" tabindex="-1">
+            <button class="modal-close details-close" type="button" data-close-details aria-label="Oyun detaylarını kapat">×</button>
+            <div class="details-art"></div>
+            <div class="details-content">
+                <span class="section-kicker details-genre"></span>
+                <h2 id="details-title"></h2>
+                <p class="details-description"></p>
+                <div class="details-footer">
+                    <strong class="details-price"></strong>
+                    <button class="button button-primary details-add" type="button" data-add-to-cart>Sepete ekle <span aria-hidden="true">+</span></button>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
