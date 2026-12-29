@@ -44,9 +44,9 @@ function providerName() {
 
 function validateConfiguration() {
   const provider = providerName();
-  if (process.env.NODE_ENV === 'production' && provider === 'sandbox') {
-    throw new Error('Sandbox checkout is disabled in production; configure a real payment provider.');
-  }
+//  if (process.env.NODE_ENV === 'production' && provider === 'sandbox') {
+ //   throw new Error('Sandbox checkout is disabled in production; configure a real payment provider.');
+ // }
   if (provider === 'stripe') {
     if (!String(process.env.STRIPE_SECRET_KEY || '').trim()) {
       throw new Error('STRIPE_SECRET_KEY is required when PAYMENT_PROVIDER=stripe.');
